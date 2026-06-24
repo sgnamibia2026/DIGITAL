@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SG Digital Studio | Design • Print • Grow</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Outfit',sans-serif;
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+/* Loader */
+
+#loader{
+position:fixed;
+inset:0;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:9999;
+}
+
+#loader h1{
+color:#d4af37;
+font-size:3rem;
+}
+
+#loader p{
+color:#999;
+}
+
+/* Header */
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:1000;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:20px 40px;
+
+background:rgba(0,0,0,.6);
+backdrop-filter:blur(20px);
+}
+
+.logo{
+font-size:1.8rem;
+font-weight:800;
+color:#d4af37;
+}
+
+nav{
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+
+display:flex;
+gap:8px;
+
+padding:8px;
+
+background:rgba(255,255,255,.05);
+
+border-radius:50px;
+
+border:1px solid rgba(255,255,255,.08);
+}
+
+nav a{
+text-decoration:none;
+color:white;
+padding:12px 22px;
+border-radius:50px;
+transition:.3s;
+}
+
+nav a:hover{
+background:#d4af37;
+color:black;
+}
+
+.menu-btn{
+display:none;
+font-size:28px;
+cursor:pointer;
+color:white;
+}
+
+/* Hero */
+
+.hero{
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+text-align:center;
+
+padding:100px 20px;
+
+background:
+linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.8)),
+url('https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?auto=format&fit=crop&w=1600&q=80');
+
+background-size:cover;
+background-position:center;
+}
+
+.hero h1{
+font-size:4rem;
+color:#d4af37;
+margin-bottom:20px;
+}
+
+.hero p{
+max-width:700px;
+font-size:1.2rem;
+opacity:.9;
+}
+
+.hero-buttons{
+margin-top:30px;
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:14px 28px;
+border-radius:50px;
+font-weight:700;
+text-decoration:none;
+transition:.3s;
+}
+
+.gold{
+background:#d4af37;
+color:black;
+}
+
+.glass{
+background:rgba(255,255,255,.08);
+color:white;
+border:1px solid rgba(255,255,255,.1);
+}
+
+/* Sections */
+
+section{
+padding:90px 8%;
+}
+
+.section-title{
+text-align:center;
+font-size:2.5rem;
+margin-bottom:50px;
+color:#d4af37;
+}
+
+/* Services */
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+
+padding:25px;
+border-radius:20px;
+
+border:1px solid rgba(255,255,255,.08);
+
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h3{
+color:#d4af37;
+margin-bottom:10px;
+}
+
+/* Portfolio */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:20px;
+}
+
+/* Contact */
+
+.form{
+max-width:700px;
+margin:auto;
+}
+
+input,
+textarea,
+select{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+
+background:#111;
+color:white;
+
+border:1px solid #333;
+border-radius:12px;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+
+background:#d4af37;
+color:black;
+
+font-weight:700;
+cursor:pointer;
+}
+
+/* Footer */
+
+footer{
+background:#000;
+padding:50px 20px;
+text-align:center;
+}
+
+footer h2{
+color:#d4af37;
+margin-bottom:15px;
+}
+
+/* WhatsApp */
+
+.whatsapp{
+position:fixed;
+bottom:25px;
+right:25px;
+
+width:65px;
+height:65px;
+
+border-radius:50%;
+
+background:#25D366;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:30px;
+
+text-decoration:none;
+color:white;
+
+z-index:999;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:2.5rem;
+}
+
+.menu-btn{
+display:block;
+}
+
+nav{
+display:none;
+position:absolute;
+top:80px;
+left:0;
+right:0;
+transform:none;
+background:black;
+flex-direction:column;
+border-radius:0;
+}
+
+nav.show{
+display:flex;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+<h1>SG DIGITAL STUDIO</h1>
+<p>Loading Creative Solutions...</p>
+</div>
+
+<header>
+
+<div class="logo">
+SG DIGITAL
+</div>
+
+<div class="menu-btn" onclick="toggleMenu()">
+☰
+</div>
+
+<nav id="nav">
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero" id="home">
+
+<h1>DESIGN • PRINT • GROW</h1>
+
+<p>
+Professional branding, websites, printing,
+social media graphics and digital solutions
+for businesses and entrepreneurs.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#contact" class="btn gold">
+Get A Quote
+</a>
+
+<a href="#portfolio" class="btn glass">
+View Portfolio
+</a>
+
+</div>
+
+</section>
+
+<section id="services">
+
+<h2 class="section-title">
+Our Services
+</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>Logo Design</h3>
+<p>Professional logos and branding.</p>
+</div>
+
+<div class="card">
+<h3>Social Media Posters</h3>
+<p>Creative marketing content.</p>
+</div>
+
+<div class="card">
+<h3>Business Cards</h3>
+<p>Modern corporate identity solutions.</p>
+</div>
+
+<div class="card">
+<h3>Flyers & Posters</h3>
+<p>Promotional designs that convert.</p>
+</div>
+
+<div class="card">
+<h3>Website Design</h3>
+<p>Responsive websites for any business.</p>
+</div>
+
+<div class="card">
+<h3>Printing Solutions</h3>
+<p>Digital and commercial print support.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="portfolio">
+
+<h2 class="section-title">
+Portfolio
+</h2>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=80">
+
+<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80">
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2 class="section-title">
+Request A Quote
+</h2>
+
+<div class="form">
+
+<input type="text" id="name" placeholder="Full Name">
+
+<input type="text" id="business" placeholder="Business Name">
+
+<select id="service">
+<option>Logo Design</option>
+<option>Poster Design</option>
+<option>Website Design</option>
+<option>Business Cards</option>
+<option>Printing Services</option>
+</select>
+
+<textarea id="message" rows="6" placeholder="Describe your project"></textarea>
+
+<button onclick="sendQuote()">
+Send WhatsApp Request
+</button>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>SG Digital Studio</h2>
+
+<p>Design • Print • Grow</p>
+
+<br>
+
+<p>📞 085 815 1809</p>
+
+<p>📍 Windhoek, Namibia</p>
+
+<p>📸 @small_giant_2026</p>
+
+</footer>
+
+<a class="whatsapp" href="https://wa.me/264858151809">
+💬
+</a>
+
+<script>
+
+window.onload=()=>{
+setTimeout(()=>{
+document.getElementById('loader').style.display='none';
+},2500);
+}
+
+function toggleMenu(){
+document.getElementById('nav').classList.toggle('show');
+}
+
+function sendQuote(){
+
+const name=document.getElementById('name').value;
+const business=document.getElementById('business').value;
+const service=document.getElementById('service').value;
+const message=document.getElementById('message').value;
+
+const text=
+`SG DIGITAL STUDIO QUOTE REQUEST
+
+Name: ${name}
+Business: ${business}
+Service: ${service}
+
+Project Details:
+${message}`;
+
+window.open(
+'https://wa.me/264858151809?text='+
+encodeURIComponent(text)
+);
+
+}
+
+</script>
+
+</body>
+</html>
